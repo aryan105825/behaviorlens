@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — VELA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0e0e0d;
+      --surface: #161614;
+      --border: #2a2a27;
+      --text: #e8e4dc;
+      --muted: #7a7870;
+      --accent: #c9a96e;
+      --accent-dim: #8a6d42;
+      --danger: #c96e6e;
+      --danger-dim: #7a3a3a;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Mono', monospace;
+      font-weight: 300;
+      min-height: 100vh;
+    }
+
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px; height: 64px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px; font-weight: 600;
+      letter-spacing: 0.18em; color: var(--text); text-decoration: none;
+    }
+
+    .nav-step {
+      font-size: 10px; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--muted);
+    }
+
+    /* ── Checkout layout ─────────────────────────────────────────────── */
+    .checkout-layout {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      min-height: calc(100vh - 64px);
+    }
+
+    /* Form side */
+    .checkout-form-side {
+      padding: 64px;
+      border-right: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px; font-weight: 300;
+      color: var(--text); margin-bottom: 40px;
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    label {
+      display: block;
+      font-size: 9px; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    input, select {
+      width: 100%; padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: 'DM Mono', monospace;
+      font-size: 12px; font-weight: 300;
+      outline: none;
+      transition: border-color 0.2s;
+      appearance: none;
+    }
+
+    input:focus, select:focus { border-color: var(--accent); }
+    input::placeholder { color: var(--border); }
+
+    input.error { border-color: var(--danger); }
+
+    .error-msg {
+      font-size: 10px; color: var(--danger);
+      margin-top: 6px; letter-spacing: 0.08em;
+      display: none;
+    }
+    .error-msg.show { display: block; }
+
+    /* Divider */
+    .form-divider {
+      border: none; border-top: 1px solid var(--border);
+      margin: 40px 0;
+    }
+
+    /* Payment section */
+    .payment-label {
+      font-size: 10px; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--muted);
+      margin-bottom: 24px; display: flex;
+      align-items: center; gap: 12px;
+    }
+
+    .payment-label::after {
+      content: ''; flex: 1;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-row { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px; }
+
+    /* Disabled CTA scenario */
+    .cta-wrapper { position: relative; margin-top: 40px; }
+
+    .btn-checkout {
+      width: 100%; padding: 20px 32px;
+      background: var(--accent); color: #0e0e0d;
+      border: none; font-family: 'DM Mono', monospace;
+      font-size: 11px; letter-spacing: 0.2em;
+      text-transform: uppercase; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-checkout:hover:not(:disabled) { background: #d4b87a; }
+    .btn-checkout:disabled {
+      background: var(--border); color: var(--muted);
+      cursor: not-allowed;
+    }
+
+    /* Rage click hint — shows after 2 clicks on disabled btn */
+    .rage-hint {
+      margin-top: 12px;
+      font-size: 10px; color: var(--danger);
+      letter-spacing: 0.08em; text-align: center;
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .rage-hint.show { opacity: 1; }
+
+    /* Summary side */
+    .checkout-summary {
+      padding: 64px 48px;
+      background: var(--surface);
+    }
+
+    .summary-title {
+      font-size: 10px; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--muted);
+      margin-bottom: 32px;
+    }
+
+    .summary-item {
+      display: flex; gap: 16px;
+      padding-bottom: 24px; margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .summary-thumb {
+      width: 64px; height: 64px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .thumb-ring {
+      width: 28px; height: 28px;
+      border: 1px solid rgba(201,169,110,0.3);
+      border-radius: 50%;
+    }
+
+    .summary-info { flex: 1; }
+    .summary-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px; margin-bottom: 4px;
+    }
+    .summary-meta { font-size: 10px; color: var(--muted); line-height: 1.7; }
+    .summary-price { font-size: 14px; color: var(--accent); white-space: nowrap; }
+
+    .totals { margin-top: 8px; }
+    .total-row {
+      display: flex; justify-content: space-between;
+      padding: 12px 0; font-size: 11px;
+      border-bottom: 1px solid var(--border);
+    }
+    .total-row .label { color: var(--muted); }
+    .total-row.grand {
+      border-bottom: none; padding-top: 20px;
+      font-size: 14px;
+    }
+    .total-row.grand .label { color: var(--text); }
+    .total-row.grand .value { color: var(--accent); font-size: 18px; }
+
+    .security-note {
+      margin-top: 32px; padding: 16px;
+      border: 1px solid var(--border);
+      font-size: 10px; color: var(--muted);
+      line-height: 1.7; letter-spacing: 0.05em;
+    }
+
+    /* Success overlay */
+    .success-overlay {
+      position: fixed; inset: 0;
+      background: rgba(14,14,13,0.97);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      z-index: 1000;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.5s;
+    }
+    .success-overlay.show { opacity: 1; pointer-events: all; }
+
+    .success-icon {
+      width: 80px; height: 80px;
+      border: 1px solid var(--accent);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; color: var(--accent);
+      margin-bottom: 32px;
+    }
+
+    .success-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 40px; font-weight: 300;
+      color: var(--text); margin-bottom: 12px;
+    }
+
+    .success-sub {
+      font-size: 12px; color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+
+    .success-order {
+      margin-top: 24px;
+      font-size: 11px; color: var(--accent-dim);
+      letter-spacing: 0.12em;
+    }
+
+    .bl-badge {
+      position: fixed; bottom: 24px; right: 24px;
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 8px 14px; font-size: 9px; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--accent-dim);
+      z-index: 200; display: flex; align-items: center; gap: 8px;
+    }
+    .bl-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .checkout-form-side { animation: fadeUp 0.4s ease both; }
+    .checkout-summary   { animation: fadeUp 0.4s 0.1s ease both; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">VELA</a>
+    <span class="nav-step">Checkout</span>
+  </nav>
+
+  <div class="checkout-layout">
+
+    <!-- Form -->
+    <div class="checkout-form-side">
+      <h2 class="section-title">Delivery</h2>
+
+      <form id="checkout-form" novalidate>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="first-name">First name</label>
+            <input type="text" id="first-name" placeholder="Ada" required />
+          </div>
+          <div class="form-group">
+            <label for="last-name">Last name</label>
+            <input type="text" id="last-name" placeholder="Lovelace" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input type="email" id="email" placeholder="ada@studio.io" required />
+          <p class="error-msg" id="email-error">Please enter a valid email address.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="address">Street address</label>
+          <input type="text" id="address" placeholder="12 Meridian Lane" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="city">City</label>
+            <input type="text" id="city" placeholder="Portland" required />
+          </div>
+          <div class="form-group">
+            <label for="zip">Postcode</label>
+            <input type="text" id="zip" placeholder="97201" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="country">Country</label>
+          <select id="country">
+            <option value="">Select country</option>
+            <option value="us" selected>United States</option>
+            <option value="ca">Canada</option>
+            <option value="gb">United Kingdom</option>
+            <option value="au">Australia</option>
+            <option value="de">Germany</option>
+            <option value="in">India</option>
+          </select>
+        </div>
+
+        <hr class="form-divider" />
+
+        <p class="payment-label">Payment</p>
+
+        <div class="form-group">
+          <label for="card-number">Card number</label>
+          <input type="text" id="card-number" placeholder="•••• •••• •••• ••••" maxlength="19" />
+        </div>
+
+        <div class="card-row">
+          <div class="form-group">
+            <label for="card-name">Name on card</label>
+            <input type="text" id="card-name" placeholder="Ada Lovelace" />
+          </div>
+          <div class="form-group">
+            <label for="card-expiry">Expiry</label>
+            <input type="text" id="card-expiry" placeholder="MM / YY" maxlength="7" />
+          </div>
+          <div class="form-group">
+            <label for="card-cvv">CVV</label>
+            <!-- CVV is a PII field — SDK will mask this -->
+            <input type="password" id="card-cvv" name="cvv" placeholder="•••" maxlength="4" />
+          </div>
+        </div>
+
+        <div class="cta-wrapper">
+          <!-- Starts disabled until required fields are filled — creates rage click signal -->
+          <button type="submit" class="btn-checkout" id="btn-checkout" disabled>
+            Place Order — $340
+          </button>
+          <p class="rage-hint" id="rage-hint">
+            Please complete all required fields above.
+          </p>
+        </div>
+
+      </form>
+    </div>
+
+    <!-- Summary -->
+    <div class="checkout-summary">
+      <p class="summary-title">Your Order</p>
+
+      <div class="summary-item">
+        <div class="summary-thumb">
+          <div class="thumb-ring"></div>
+        </div>
+        <div class="summary-info">
+          <p class="summary-name">Arc</p>
+          <p class="summary-meta">
+            Natural Walnut<br />
+            2700K Warm · Qty 1
+          </p>
+        </div>
+        <span class="summary-price">$340</span>
+      </div>
+
+      <div class="totals">
+        <div class="total-row">
+          <span class="label">Subtotal</span>
+          <span class="value">$340.00</span>
+        </div>
+        <div class="total-row">
+          <span class="label">Shipping</span>
+          <span class="value">Free</span>
+        </div>
+        <div class="total-row">
+          <span class="label">Tax (OR)</span>
+          <span class="value">$0.00</span>
+        </div>
+        <div class="total-row grand">
+          <span class="label">Total</span>
+          <span class="value">$340.00</span>
+        </div>
+      </div>
+
+      <div class="security-note">
+        Transactions secured by 256-bit TLS. We never store card details. All payments processed by Stripe.
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Success overlay -->
+  <div class="success-overlay" id="success-overlay">
+    <div class="success-icon">✓</div>
+    <h2 class="success-title">Order placed.</h2>
+    <p class="success-sub">A confirmation is on its way to your inbox.</p>
+    <p class="success-order" id="order-number">Order #VEL-00000</p>
+  </div>
+
+  <div class="bl-badge">
+    <span class="bl-dot"></span>
+    BL SDK active
+  </div>
+
+  <script src="bl-tracker.js"></script>
+  <script>
+    const SESSION_ID = localStorage.getItem("bl_session") || (function () {
+      const id = "sess-" + Date.now().toString(36);
+      localStorage.setItem("bl_session", id);
+      return id;
+    })();
+
+    const tracker = new BLTracker({
+      sessionId: SESSION_ID,
+      ingestionUrl: "http://localhost:8000",
+    });
+    tracker.init();
+    window.addEventListener("beforeunload", function () { tracker.destroy(); });
+
+    // ── Form validation & CTA enable/disable logic ────────────────────
+    const required = ["first-name", "last-name", "email", "address", "city", "zip"];
+    const btn = document.getElementById("btn-checkout");
+    const rageHint = document.getElementById("rage-hint");
+    let disabledClickCount = 0;
+
+    function checkForm() {
+      const allFilled = required.every(function (id) {
+        return document.getElementById(id).value.trim() !== "";
+      });
+      btn.disabled = !allFilled;
+      if (allFilled) { rageHint.classList.remove("show"); disabledClickCount = 0; }
+    }
+
+    required.forEach(function (id) {
+      document.getElementById(id).addEventListener("input", checkForm);
+    });
+
+    // Rage click scenario: clicking disabled button repeatedly
+    btn.addEventListener("click", function (e) {
+      if (btn.disabled) {
+        e.preventDefault();
+        disabledClickCount++;
+        if (disabledClickCount >= 2) {
+          rageHint.classList.add("show");
+        }
+        // The BLTracker will detect rage clicks naturally via its own listener
+      }
+    }, true);
+
+    // Email validation on blur
+    document.getElementById("email").addEventListener("blur", function () {
+      const val = this.value.trim();
+      const emailErr = document.getElementById("email-error");
+      if (val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+        this.classList.add("error");
+        emailErr.classList.add("show");
+      } else {
+        this.classList.remove("error");
+        emailErr.classList.remove("show");
+      }
+    });
+
+    // Card number formatting
+    document.getElementById("card-number").addEventListener("input", function () {
+      let v = this.value.replace(/\D/g, "").slice(0, 16);
+      this.value = v.replace(/(.{4})/g, "$1 ").trim();
+    });
+
+    // Expiry formatting
+    document.getElementById("card-expiry").addEventListener("input", function () {
+      let v = this.value.replace(/\D/g, "").slice(0, 4);
+      if (v.length >= 2) v = v.slice(0, 2) + " / " + v.slice(2);
+      this.value = v;
+    });
+
+    // Form submit
+    document.getElementById("checkout-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (btn.disabled) return;
+
+      // Tracker fires on_form_submit naturally via its listener
+      btn.textContent = "Processing…";
+      btn.disabled = true;
+
+      setTimeout(function () {
+        const orderNum = "VEL-" + Math.random().toString(36).slice(2, 7).toUpperCase();
+        document.getElementById("order-number").textContent = "Order #" + orderNum;
+        document.getElementById("success-overlay").classList.add("show");
+        localStorage.removeItem("bl_session"); // reset session after purchase
+      }, 1400);
+    });
+  </script>
+</body>
+</html>

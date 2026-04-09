@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arc Desk Lamp — VELA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0e0e0d;
+      --surface: #161614;
+      --border: #2a2a27;
+      --text: #e8e4dc;
+      --muted: #7a7870;
+      --accent: #c9a96e;
+      --accent-dim: #8a6d42;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Mono', monospace;
+      font-weight: 300;
+      min-height: 100vh;
+    }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px; height: 64px;
+      background: rgba(14,14,13,0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px; font-weight: 600;
+      letter-spacing: 0.18em; color: var(--text); text-decoration: none;
+    }
+
+    .nav-back {
+      font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted); text-decoration: none; transition: color 0.2s;
+    }
+    .nav-back:hover { color: var(--accent); }
+
+    /* ── Layout ──────────────────────────────────────────────────────── */
+    .product-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 100vh;
+      padding-top: 64px;
+    }
+
+    /* Left — Visual */
+    .product-visual {
+      position: sticky;
+      top: 64px;
+      height: calc(100vh - 64px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .visual-inner {
+      width: 280px; height: 280px;
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .ring {
+      position: absolute;
+      border: 1px solid rgba(201,169,110,0.12);
+      border-radius: 50%;
+      animation: rotate 20s linear infinite;
+    }
+    .ring-1 { width: 280px; height: 280px; animation-duration: 40s; }
+    .ring-2 { width: 200px; height: 200px; animation-duration: 28s; animation-direction: reverse; }
+    .ring-3 { width: 120px; height: 120px; animation-duration: 18s; }
+
+    @keyframes rotate { to { transform: rotate(360deg); } }
+
+    .product-icon {
+      width: 80px; height: 80px;
+      border: 1.5px solid rgba(201,169,110,0.4);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      z-index: 1;
+    }
+
+    .product-icon-inner {
+      width: 32px; height: 32px;
+      border: 1px solid rgba(201,169,110,0.3);
+      border-radius: 50%;
+    }
+
+    .visual-label {
+      position: absolute;
+      bottom: 32px; left: 0; right: 0;
+      text-align: center;
+      font-size: 9px; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--muted);
+    }
+
+    /* Right — Details */
+    .product-details {
+      padding: 64px 64px 80px;
+      overflow-y: auto;
+    }
+
+    .breadcrumb {
+      font-size: 10px; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--muted);
+      margin-bottom: 40px;
+    }
+    .breadcrumb a { color: var(--muted); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--accent); }
+    .breadcrumb span { margin: 0 8px; }
+
+    .product-eyebrow {
+      font-size: 10px; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .product-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 56px; font-weight: 300; line-height: 1;
+      color: var(--text); margin-bottom: 8px;
+    }
+
+    .product-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic; font-size: 22px;
+      color: var(--muted); margin-bottom: 40px;
+    }
+
+    .product-price-row {
+      display: flex; align-items: baseline;
+      gap: 16px; margin-bottom: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .price { font-size: 28px; color: var(--accent); letter-spacing: 0.02em; }
+    .price-note { font-size: 10px; color: var(--muted); letter-spacing: 0.1em; }
+
+    /* Options */
+    .option-group { margin-bottom: 32px; }
+
+    .option-label {
+      font-size: 10px; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--muted);
+      margin-bottom: 12px; display: block;
+    }
+
+    .option-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .option-btn {
+      padding: 10px 20px;
+      border: 1px solid var(--border);
+      background: transparent; color: var(--muted);
+      font-family: 'DM Mono', monospace;
+      font-size: 11px; letter-spacing: 0.1em;
+      cursor: pointer; transition: all 0.2s;
+    }
+
+    .option-btn:hover { border-color: var(--accent-dim); color: var(--text); }
+    .option-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(201,169,110,0.05); }
+
+    /* Qty */
+    .qty-row { display: flex; align-items: center; gap: 0; margin-bottom: 32px; }
+
+    .qty-btn {
+      width: 44px; height: 44px;
+      border: 1px solid var(--border); background: transparent;
+      color: var(--text); font-size: 18px; cursor: pointer;
+      transition: all 0.2s; font-family: 'DM Mono', monospace;
+    }
+    .qty-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .qty-display {
+      width: 60px; height: 44px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; color: var(--text);
+    }
+
+    /* CTA */
+    .btn-primary {
+      width: 100%; padding: 18px 32px;
+      background: var(--accent); color: #0e0e0d;
+      border: none; font-family: 'DM Mono', monospace;
+      font-size: 11px; letter-spacing: 0.2em;
+      text-transform: uppercase; cursor: pointer;
+      transition: all 0.2s; margin-bottom: 12px;
+      display: block;
+    }
+    .btn-primary:hover { background: #d4b87a; }
+    .btn-primary:active { transform: scale(0.99); }
+
+    .btn-secondary {
+      width: 100%; padding: 18px 32px;
+      background: transparent; color: var(--muted);
+      border: 1px solid var(--border);
+      font-family: 'DM Mono', monospace;
+      font-size: 11px; letter-spacing: 0.2em;
+      text-transform: uppercase; cursor: pointer;
+      transition: all 0.2s; margin-bottom: 32px;
+    }
+    .btn-secondary:hover { border-color: var(--accent-dim); color: var(--text); }
+
+    /* Specs */
+    .specs { border-top: 1px solid var(--border); padding-top: 40px; margin-bottom: 40px; }
+
+    .specs-title {
+      font-size: 10px; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .spec-row {
+      display: flex; justify-content: space-between;
+      padding: 14px 0; border-bottom: 1px solid var(--border);
+      font-size: 11px;
+    }
+
+    .spec-key { color: var(--muted); letter-spacing: 0.08em; }
+    .spec-val { color: var(--text); text-align: right; }
+
+    /* Description */
+    .description { margin-bottom: 48px; }
+
+    .description p {
+      font-size: 12px; color: var(--muted);
+      line-height: 2; margin-bottom: 16px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: var(--surface); border: 1px solid var(--accent);
+      padding: 14px 28px; font-size: 11px; letter-spacing: 0.1em;
+      color: var(--accent); transition: transform 0.3s ease;
+      z-index: 500; white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    .bl-badge {
+      position: fixed; bottom: 24px; right: 24px;
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 8px 14px; font-size: 9px; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--accent-dim);
+      z-index: 200; display: flex; align-items: center; gap: 8px;
+    }
+    .bl-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .product-details > * { animation: fadeUp 0.5s ease both; }
+    .breadcrumb   { animation-delay: 0.05s; }
+    .product-eyebrow { animation-delay: 0.1s; }
+    .product-title { animation-delay: 0.15s; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">VELA</a>
+    <a href="index.html" class="nav-back">← Collection</a>
+  </nav>
+
+  <div class="product-layout">
+
+    <!-- Visual -->
+    <div class="product-visual">
+      <div class="visual-inner">
+        <div class="ring ring-1"></div>
+        <div class="ring ring-2"></div>
+        <div class="ring ring-3"></div>
+        <div class="product-icon">
+          <div class="product-icon-inner"></div>
+        </div>
+        <span class="visual-label">Arc — Studio Lamp</span>
+      </div>
+    </div>
+
+    <!-- Details -->
+    <div class="product-details">
+      <p class="breadcrumb">
+        <a href="index.html">Collection</a>
+        <span>/</span>
+        Arc Desk Lamp
+      </p>
+
+      <p class="product-eyebrow">Studio Lighting</p>
+      <h1 class="product-title">Arc</h1>
+      <p class="product-subtitle">Desk Lamp, Walnut & Brass</p>
+
+      <div class="product-price-row">
+        <span class="price">$340</span>
+        <span class="price-note">Free shipping · Ships in 5–7 days</span>
+      </div>
+
+      <!-- Finish -->
+      <div class="option-group">
+        <span class="option-label">Finish</span>
+        <div class="option-btns">
+          <button class="option-btn active" id="opt-natural">Natural Walnut</button>
+          <button class="option-btn" id="opt-ebony">Ebonized</button>
+          <button class="option-btn" id="opt-oiled">Oiled Oak</button>
+        </div>
+      </div>
+
+      <!-- Colour temp -->
+      <div class="option-group">
+        <span class="option-label">Colour Temperature</span>
+        <div class="option-btns">
+          <button class="option-btn active" id="opt-2700">2700K Warm</button>
+          <button class="option-btn" id="opt-4000">4000K Neutral</button>
+        </div>
+      </div>
+
+      <!-- Qty -->
+      <div class="option-group">
+        <span class="option-label">Quantity</span>
+        <div class="qty-row">
+          <button class="qty-btn" id="qty-minus">−</button>
+          <div class="qty-display" id="qty-display">1</div>
+          <button class="qty-btn" id="qty-plus">+</button>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="btn-add-to-cart">Add to Cart</button>
+      <button class="btn-secondary" id="btn-save">Save for Later</button>
+
+      <!-- Description -->
+      <div class="description">
+        <p>The Arc lamp began as a question: what does a desk light look like when every decision is made for the person using it, rather than for a photograph?</p>
+        <p>The arm is articulated at three points. The base is hand-turned from a single piece of solid walnut. Weight distribution eliminates the need for a counterweight — the arm stays exactly where you leave it.</p>
+        <p>A continuous rotary dimmer on the base. No app. No schedule. Just light, when you want it, where you want it.</p>
+      </div>
+
+      <!-- Specs -->
+      <div class="specs">
+        <p class="specs-title">Specifications</p>
+        <div class="spec-row"><span class="spec-key">Material</span><span class="spec-val">Solid walnut, brushed brass</span></div>
+        <div class="spec-row"><span class="spec-key">Bulb</span><span class="spec-val">8W LED, 2700K / 4000K</span></div>
+        <div class="spec-row"><span class="spec-key">Arm reach</span><span class="spec-val">520mm fully extended</span></div>
+        <div class="spec-row"><span class="spec-key">Base diameter</span><span class="spec-val">160mm</span></div>
+        <div class="spec-row"><span class="spec-key">Cable</span><span class="spec-val">1.8m braided cotton, inline dimmer</span></div>
+        <div class="spec-row"><span class="spec-key">Weight</span><span class="spec-val">1.4kg</span></div>
+        <div class="spec-row"><span class="spec-key">Origin</span><span class="spec-val">Handmade, Portland OR</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Added to cart</div>
+
+  <div class="bl-badge">
+    <span class="bl-dot"></span>
+    BL SDK active
+  </div>
+
+  <script src="bl-tracker.js"></script>
+  <script>
+    const SESSION_ID = localStorage.getItem("bl_session") || (function () {
+      const id = "sess-" + Date.now().toString(36);
+      localStorage.setItem("bl_session", id);
+      return id;
+    })();
+
+    const tracker = new BLTracker({
+      sessionId: SESSION_ID,
+      ingestionUrl: "http://localhost:8000",
+    });
+    tracker.init();
+    window.addEventListener("beforeunload", function () { tracker.destroy(); });
+
+    // Qty logic
+    let qty = 1;
+    document.getElementById("qty-minus").addEventListener("click", function () {
+      if (qty > 1) { qty--; document.getElementById("qty-display").textContent = qty; }
+    });
+    document.getElementById("qty-plus").addEventListener("click", function () {
+      qty++; document.getElementById("qty-display").textContent = qty;
+    });
+
+    // Option buttons
+    document.querySelectorAll(".option-btns").forEach(function (group) {
+      group.querySelectorAll(".option-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          group.querySelectorAll(".option-btn").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+        });
+      });
+    });
+
+    // Add to cart → go to checkout
+    document.getElementById("btn-add-to-cart").addEventListener("click", function () {
+      const toast = document.getElementById("toast");
+      toast.classList.add("show");
+      setTimeout(function () {
+        toast.classList.remove("show");
+        setTimeout(function () { window.location.href = "checkout.html"; }, 300);
+      }, 900);
+    });
+  </script>
+</body>
+</html>

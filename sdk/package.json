@@ -1,0 +1,16 @@
+{
+  "name": "@behaviorlens/sdk",
+  "version": "1.0.0",
+  "description": "BehaviorLens — Browser Session Tracking SDK",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "lint": "eslint src/**/*.ts"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5",
+    "@types/node": "^20.12.0"
+  }
+}

@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VELA — Studio Collection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0e0e0d;
+      --surface: #161614;
+      --border: #2a2a27;
+      --text: #e8e4dc;
+      --muted: #7a7870;
+      --accent: #c9a96e;
+      --accent-dim: #8a6d42;
+      --danger: #c96e6e;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Mono', monospace;
+      font-weight: 300;
+      min-height: 100vh;
+      cursor: default;
+    }
+
+    /* ── Nav ─────────────────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px;
+      height: 64px;
+      background: rgba(14,14,13,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex; gap: 40px; list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cart {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .nav-cart:hover { color: var(--accent); }
+
+    /* ── Hero ────────────────────────────────────────────────────────── */
+    .hero {
+      padding: 160px 48px 80px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 24px;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(52px, 7vw, 96px);
+      font-weight: 300;
+      line-height: 0.95;
+      color: var(--text);
+      max-width: 720px;
+      margin-bottom: 32px;
+    }
+
+    .hero-title em { font-style: italic; color: var(--accent); }
+
+    .hero-sub {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      max-width: 400px;
+      line-height: 1.8;
+    }
+
+    /* ── Products ─────────────────────────────────────────────────────── */
+    .section-header {
+      padding: 64px 48px 40px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .section-count {
+      font-size: 10px;
+      color: var(--accent-dim);
+      letter-spacing: 0.1em;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-left: 1px solid var(--border);
+    }
+
+    .product-card {
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 48px 40px;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: background 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+      transform-origin: left;
+    }
+
+    .product-card:hover { background: var(--surface); }
+    .product-card:hover::before { transform: scaleX(1); }
+
+    .product-image {
+      width: 100%;
+      aspect-ratio: 4/3;
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-image svg {
+      width: 80px;
+      height: 80px;
+      opacity: 0.15;
+    }
+
+    .product-image-label {
+      position: absolute;
+      bottom: 16px; left: 16px;
+      font-size: 9px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(14,14,13,0.8);
+      padding: 4px 8px;
+    }
+
+    /* Product image illustrations */
+    .product-img-arc { background: linear-gradient(135deg, #1a1814 0%, #222018 100%); }
+    .product-img-zen { background: linear-gradient(135deg, #141618 0%, #1c1e20 100%); }
+    .product-img-raw { background: linear-gradient(135deg, #181414 0%, #201818 100%); }
+
+    .arc-shape {
+      width: 100px; height: 100px;
+      border: 1.5px solid rgba(201,169,110,0.3);
+      border-radius: 50%;
+      position: relative;
+    }
+    .arc-shape::after {
+      content: '';
+      position: absolute;
+      top: 20px; left: 20px; right: 20px; bottom: 20px;
+      border: 1px solid rgba(201,169,110,0.15);
+      border-radius: 50%;
+    }
+
+    .zen-shape {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .zen-dot {
+      width: 36px; height: 36px;
+      background: rgba(201,169,110,0.1);
+      border: 1px solid rgba(201,169,110,0.2);
+    }
+    .zen-dot:nth-child(2) { border-radius: 50%; }
+    .zen-dot:nth-child(3) { border-radius: 50%; }
+
+    .raw-shape {
+      width: 80px; height: 100px;
+      border: 1.5px solid rgba(201,169,110,0.25);
+      transform: rotate(12deg);
+    }
+
+    .product-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .product-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--text);
+    }
+
+    .product-price {
+      font-size: 13px;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+
+    .product-desc {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .product-tag {
+      display: inline-block;
+      font-size: 9px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent-dim);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      margin-right: 6px;
+    }
+
+    /* ── Footer ──────────────────────────────────────────────────────── */
+    footer {
+      padding: 48px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+    }
+
+    .footer-note {
+      font-size: 10px;
+      color: var(--border);
+      letter-spacing: 0.1em;
+    }
+
+    /* ── BL Badge ────────────────────────────────────────────────────── */
+    .bl-badge {
+      position: fixed;
+      bottom: 24px; right: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      font-size: 9px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent-dim);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bl-dot {
+      width: 6px; height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    /* ── Animations ──────────────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-eyebrow { animation: fadeUp 0.6s ease both; }
+    .hero-title   { animation: fadeUp 0.6s 0.1s ease both; }
+    .hero-sub     { animation: fadeUp 0.6s 0.2s ease both; }
+
+    .product-card:nth-child(1) { animation: fadeUp 0.5s 0.3s ease both; }
+    .product-card:nth-child(2) { animation: fadeUp 0.5s 0.4s ease both; }
+    .product-card:nth-child(3) { animation: fadeUp 0.5s 0.5s ease both; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">VELA</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Collection</a></li>
+      <li><a href="#">Atelier</a></li>
+      <li><a href="#">Journal</a></li>
+    </ul>
+    <span class="nav-cart" id="cart-btn">Cart (0)</span>
+  </nav>
+
+  <section class="hero">
+    <p class="hero-eyebrow">Spring — 2025 Collection</p>
+    <h1 class="hero-title">Objects made to<br /><em>outlast</em> the moment</h1>
+    <p class="hero-sub">Minimal tools for deliberate work. Each piece considered at the level of material, weight, and use.</p>
+  </section>
+
+  <div class="section-header">
+    <span class="section-label">Studio Collection</span>
+    <span class="section-count">03 objects</span>
+  </div>
+
+  <div class="product-grid">
+
+    <a href="product.html?id=arc" class="product-card" id="card-arc">
+      <div class="product-image product-img-arc">
+        <div class="arc-shape"></div>
+        <span class="product-image-label">Arc Desk Lamp</span>
+      </div>
+      <div class="product-meta">
+        <span class="product-name">Arc</span>
+        <span class="product-price">$340</span>
+      </div>
+      <p class="product-desc">Articulated arm, hand-turned walnut base. 2700K diffused beam on dimmer.</p>
+      <span class="product-tag">Lighting</span>
+      <span class="product-tag">Walnut</span>
+    </a>
+
+    <a href="product.html?id=zen" class="product-card" id="card-zen">
+      <div class="product-image product-img-zen">
+        <div class="zen-shape">
+          <div class="zen-dot"></div>
+          <div class="zen-dot"></div>
+          <div class="zen-dot"></div>
+          <div class="zen-dot"></div>
+        </div>
+        <span class="product-image-label">Zen Writing Set</span>
+      </div>
+      <div class="product-meta">
+        <span class="product-name">Zen</span>
+        <span class="product-price">$185</span>
+      </div>
+      <p class="product-desc">Ink pot, paper weight, and fountain pen. Black lacquer on solid brass.</p>
+      <span class="product-tag">Writing</span>
+      <span class="product-tag">Brass</span>
+    </a>
+
+    <a href="product.html?id=raw" class="product-card" id="card-raw">
+      <div class="product-image product-img-raw">
+        <div class="raw-shape"></div>
+        <span class="product-image-label">Raw Notebook</span>
+      </div>
+      <div class="product-meta">
+        <span class="product-name">Raw</span>
+        <span class="product-price">$68</span>
+      </div>
+      <p class="product-desc">Unlined. 200gsm stone paper. Sewn binding, opens fully flat.</p>
+      <span class="product-tag">Paper</span>
+      <span class="product-tag">Stone</span>
+    </a>
+
+  </div>
+
+  <footer>
+    <span class="footer-logo">VELA</span>
+    <span class="footer-note">Demo store — BehaviorLens SDK active</span>
+  </footer>
+
+  <div class="bl-badge">
+    <span class="bl-dot"></span>
+    BL SDK active
+  </div>
+
+  <script src="bl-tracker.js"></script>
+  <script>
+    const SESSION_ID = localStorage.getItem("bl_session") || (function () {
+      const id = "sess-" + Date.now().toString(36);
+      localStorage.setItem("bl_session", id);
+      return id;
+    })();
+
+    const tracker = new BLTracker({
+      sessionId: SESSION_ID,
+      ingestionUrl: "http://localhost:8000",
+      heartbeatIntervalMs: 30000,
+      batchFlushIntervalMs: 2000,
+    });
+
+    tracker.init();
+
+    window.addEventListener("beforeunload", function () { tracker.destroy(); });
+  </script>
+</body>
+</html>
